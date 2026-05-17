@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Playlist Bridge</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <aside class="side-panel">
+          <div class="brand">
+            <span class="brand-mark">PB</span>
+            <div>
+              <h1>Playlist Bridge</h1>
+              <p>Converta listas entre plataformas com buscas e arquivos prontos.</p>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="sourcePlatform">Origem</label>
+            <select id="sourcePlatform">
+              <option>Spotify</option>
+              <option>YouTube Music</option>
+              <option>Apple Music</option>
+              <option>Deezer</option>
+              <option>Arquivo local</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="targetPlatform">Destino</label>
+            <select id="targetPlatform">
+              <option selected>Spotify</option>
+              <option>YouTube Music</option>
+              <option>Apple Music</option>
+              <option>Deezer</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="playlistName">Nome da playlist</label>
+            <input id="playlistName" type="text" value="Minha playlist convertida" />
+          </div>
+
+          <div class="stats">
+            <div>
+              <strong id="trackCount">0</strong>
+              <span>faixas</span>
+            </div>
+            <div>
+              <strong id="matchScore">0%</strong>
+              <span>chance média</span>
+            </div>
+          </div>
+
+          <section class="spotify-panel">
+            <div class="panel-head">
+              <div>
+                <span class="panel-kicker">Spotify API</span>
+                <strong id="spotifyStatus">Desconectado</strong>
+              </div>
+              <button id="spotifyConnectButton" class="small-button" type="button">Conectar</button>
+            </div>
+            <div class="control-group compact">
+              <label for="spotifyClientId">Client ID</label>
+              <input id="spotifyClientId" type="text" placeholder="Cole o Client ID do app Spotify" />
+            </div>
+          </section>
+        </aside>
+
+        <section class="main-panel">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow">Transferência assistida</p>
+              <h2>Importe, revise e transfira</h2>
+            </div>
+            <div class="actions">
+              <button id="sampleButton" class="ghost-button" type="button" title="Carregar exemplo">
+                Exemplo
+              </button>
+              <button id="clearButton" class="icon-button" type="button" title="Limpar lista">×</button>
+            </div>
+          </header>
+
+          <section class="import-area" id="dropZone">
+            <input id="fileInput" type="file" accept=".txt,.csv,.json,.m3u,.m3u8" />
+            <div>
+              <span class="upload-icon">↥</span>
+              <h3>Solte um arquivo ou cole sua playlist</h3>
+              <p>Use linhas como “Artista - Música”, CSV com artista/título ou JSON simples.</p>
+            </div>
+          </section>
+
+          <textarea
+            id="playlistInput"
+            placeholder="Exemplo:
+Daft Punk - One More Time
+Jorge Ben Jor - Taj Mahal
+Billie Eilish - bad guy"
+          ></textarea>
+
+          <div class="toolbar">
+            <button id="parseButton" class="primary-button" type="button">Analisar playlist</button>
+            <button id="spotifyMatchButton" class="secondary-button" type="button">Encontrar no Spotify</button>
+            <button id="spotifyCreateButton" class="secondary-button" type="button">Criar playlist Spotify</button>
+            <div class="export-buttons">
+              <button id="copyButton" type="button">Copiar lista</button>
+            </div>
+          </div>
+
+          <section class="results" aria-live="polite">
+            <div class="results-head">
+              <h3>Faixas encontradas</h3>
+              <span id="statusText">Aguardando importação</span>
+            </div>
+            <div id="trackList" class="track-list empty-state">
+              <p>Nenhuma faixa carregada ainda.</p>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
