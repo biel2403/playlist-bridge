@@ -34,6 +34,7 @@ const elements = {
   playlistName: document.querySelector("#playlistName"),
   spotifyClientId: document.querySelector("#spotifyClientId"),
   spotifyStatus: document.querySelector("#spotifyStatus"),
+  spotifyRedirectUri: document.querySelector("#spotifyRedirectUri"),
   spotifyConnectButton: document.querySelector("#spotifyConnectButton"),
   spotifyMatchButton: document.querySelector("#spotifyMatchButton"),
   spotifyCreateButton: document.querySelector("#spotifyCreateButton"),
@@ -338,6 +339,7 @@ async function getSpotifyAccessToken() {
 function updateSpotifyStatus() {
   elements.spotifyClientId.value = CONFIGURED_SPOTIFY_CLIENT_ID || localStorage.getItem(storageKeys.spotifyClientId) || "";
   elements.spotifyClientId.disabled = Boolean(CONFIGURED_SPOTIFY_CLIENT_ID);
+  elements.spotifyRedirectUri.textContent = `Redirect URI: ${getRedirectUri()}`;
 
   if (hasValidToken()) {
     elements.spotifyStatus.textContent = "Conectado";

@@ -193,6 +193,13 @@ h1 {
   font-size: 0.9rem;
 }
 
+.redirect-uri {
+  overflow-wrap: anywhere;
+  color: rgba(249, 244, 233, 0.72);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
 .main-panel {
   display: flex;
   flex-direction: column;
